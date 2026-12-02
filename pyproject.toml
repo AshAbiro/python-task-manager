@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-task-manager"
+version = "1.0.0"
+description = "A command-line task manager with JSON storage, built with the Python standard library."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []  # Runtime uses the Python standard library only.
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+# Development tools only; never required to run the application.
+dev = ["ruff==0.17.6"]
+
+[tool.setuptools]
+packages = ["task_manager"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # import sorting
+    "B",   # bugbear: likely bugs
+    "UP",  # pyupgrade: modern syntax
+    "N",   # pep8 naming
+    "D",   # pydocstyle
+    "SIM", # simplifications
+    "RUF", # ruff-specific rules
+]
+ignore = [
+    "D105", # magic methods need no docstring
+    "D107", # __init__ is documented on the class
+    "D203", # conflicts with D211
+    "D213", # conflicts with D212
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D101", "D102"]  # test method names describe themselves
+
+[tool.ruff.format]
+quote-style = "double"

@@ -1,0 +1,34 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode and build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Secrets and local environment files
+.env
+.env.*
+
+# Personal task data, temporary files from atomic saves, and backups
+data/tasks.json
+data/*.json
+data/*.tmp
+data/.*.tmp
+data/*.bak
+*.tmp
+*.bak
+
+# Tool caches and coverage
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS files
+Thumbs.db
+.DS_Store
